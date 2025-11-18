@@ -35,4 +35,4 @@ output_path = '~/.config/wlogout/colors.css'
 [templates.rofi]
 input_path = '~/.config/matugen/templates/rofi-colors.rasi'
 output_path = '~/.config/rofi/colors.rasi'
-post_hook = "sh ~/.config/matugen/hooks/blur-wallpaper.sh"
+# post_hook = "sh ~/.config/matugen/hooks/blur-wallpaper.sh"
