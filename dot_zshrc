@@ -1,0 +1,128 @@
+
+### Zinit Installation
+if [[ ! -f $HOME/.local/share/zinit/zinit.git/zinit.zsh ]]; then
+    print -P "%F{33} %F{220}Installing %F{33}ZDHARMA-CONTINUUM%F{220} Initiative Plugin Manager (%F{33}zdharma-continuum/zinit%F{220})…%f"
+    command mkdir -p "$HOME/.local/share/zinit" && command chmod g-rwX "$HOME/.local/share/zinit"
+    command git clone https://github.com/zdharma-continuum/zinit "$HOME/.local/share/zinit/zinit.git" && \
+        print -P "%F{33} %F{34}Installation successful.%f%b" || \
+        print -P "%F{160} The clone has failed.%f%b"
+fi
+
+source "$HOME/.local/share/zinit/zinit.git/zinit.zsh"
+autoload -Uz _zinit
+(( ${+_comps} )) && _comps[zinit]=_zinit
+
+# Load zinit annexes
+zinit light-mode for \
+    zdharma-continuum/zinit-annex-as-monitor \
+    zdharma-continuum/zinit-annex-bin-gem-node \
+    zdharma-continuum/zinit-annex-patch-dl \
+    zdharma-continuum/zinit-annex-rust
+
+# FZF git shortcuts
+source "$HOME/.config/fzf-git.sh"
+
+
+# Shell integration for yazi
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}
+
+# Prompt
+# PROMPT='%F{cyan}%n@%m%f:%F{blue}%~%f$ '
+# zinit ice compile'(pure|async).zsh' pick'async.zsh' src'pure.zsh'
+# zinit light sindresorhus/pure
+eval "$(starship init zsh)"
+
+
+
+# PATH exports
+export PATH="$PATH:$(go env GOPATH)/bin"
+export PATH="$PATH:$HOME/.cargo/bin"
+export PATH=$HOME/.local/bin:$PATH
+export PATH=$PATH:/usr/lib/docker/cli-plugins
+
+
+# export GTK_IM_MODULE=fcitx5
+# export QT_IM_MODULE=fcitx5
+# export XMODIFIERS=@im=fcitx5
+
+# Zsh plugins
+zinit light zsh-users/zsh-syntax-highlighting
+zinit light zsh-users/zsh-completions
+zinit light zsh-users/zsh-autosuggestions
+zinit light Aloxaf/fzf-tab
+
+# Oh My Zsh snippets
+zinit snippet OMZL::git.zsh
+zinit snippet OMZP::git
+zinit snippet OMZP::sudo
+zinit snippet OMZP::archlinux
+zinit snippet OMZP::aws
+zinit snippet OMZP::kubectl
+zinit snippet OMZP::kubectx
+zinit snippet OMZP::command-not-found
+
+# History configuration
+HISTSIZE=5000
+HISTFILE=~/.zsh_history
+SAVEHIST=$HISTSIZE
+HISTDUP=erase
+setopt appendhistory
+setopt sharehistory
+setopt hist_ignore_space
+setopt hist_ignore_all_dups
+setopt hist_save_no_dups
+setopt hist_ignore_dups
+setopt hist_find_no_dups
+
+# Completion styling
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' menu no
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+zstyle ':fzf-tab:complete:__zoxide_z:*' fzf-preview 'ls --color $realpath'
+
+# Load completions
+autoload -Uz compinit && compinit -u
+
+# Aliases
+alias ls='eza -lh --git --group-directories-first --icons --time-style=long-iso'
+alias ll='eza -lh --no-time --no-user --git --group-directories-first --icons'
+alias lt='eza -lT --git --icons --level=2'
+alias lla='eza -lah --git --group-directories-first --icons'
+alias lsa='eza -lah --git --group-directories-first --icons --time-style=long-iso'
+alias vim='nvim'
+alias c='clear'
+alias cd='z'
+alias unblockpacman='sudo rm /var/lib/pacman/db.lck'
+alias zed='zeditor'
+alias tmux='zellij'
+alias zshrc='zeditor ~/.zshrc'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+
+
+# Shell integrations
+eval "$(zoxide init zsh)"
+eval "$(fzf --zsh)"
+# eval $(thefuck --alias)
+
+# AWS CLI completion
+autoload bashcompinit
+bashcompinit
+complete -C '/usr/bin/aws_completer' aws
+
+fastfetch
+
+
+export PATH=$PATH:$HOME/.spicetify
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"

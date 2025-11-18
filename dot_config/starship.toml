@@ -1,0 +1,148 @@
+format = """
+$os\
+$directory\
+$git_branch\
+$git_status\
+$c\
+$cpp\
+$rust\
+$golang\
+$nodejs\
+$php\
+$java\
+$kotlin\
+$haskell\
+$python\
+$docker_context\
+$conda\
+$pixi\
+$time\
+$line_break$character"""
+
+palette = 'colors'
+
+[palettes.colors]
+color1 = '#a2c9fd'
+color2 = '#00325a'
+color3 = '#c3c6cf'
+color4 = '#1d2024'
+color5 = '#00325a'
+color6 = '#111418'
+color7 = '#111418'
+color8 = '#a2c9fd'
+color9 = '#d8bde4'
+
+# Prompt symbols
+[character]
+success_symbol = "[ ](color9 bold)"
+error_symbol = "[ ](@{error})"
+vicmd_symbol = "[ ](#f9e2af)"
+
+[directory]
+format = "[](fg:color1 bg:color4)[󰉋 ](bg:color1 fg:color2)[ ](fg:color1 bg:color4)[$path ](fg:color3 bg:color4)[ ](fg:color4) "
+
+[directory.substitutions]
+"Documents" = "󰈙 "
+"Downloads" = "󰮏 "
+"Music" = " "
+"Pictures" = " "
+"Developer" = " "
+"starview" = " "
+
+[git_branch]
+format = "[](fg:color8 bg:color4)[ ](bg:color8 fg:color5)[](fg:color8 bg:color4)[(bg:color8 fg:color5) $branch](fg:color3 bg:color4)[](fg:color4) "
+
+[git_status]
+format = '[[($all_status$ahead_behind )](fg:color8)]($style) '
+
+
+[time]
+format = "[](fg:color8 bg:color4)[ ](bg:color8 fg:color5)[](fg:color8 bg:color4)[(bg:color8 fg:color5) $time](fg:color3 bg:color4)[](fg:color4) "
+disabled = false
+time_format = "%R" # Hour:Minute Format
+
+[python]
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[(bg:color8 fg:color5)(${virtualenv})](fg:color3 bg:color4)[](fg:color4) "
+symbol = ' '
+# pyenv_version_name = true
+pyenv_prefix = 'venv'
+
+
+#######################################
+[os]
+disabled = false
+# style = "bg:color9 fg:color8"
+
+[os.symbols]
+Windows = "󰍲"
+Ubuntu = "󰕈"
+SUSE = ""
+Raspbian = "󰐿"
+Mint = "󰣭"
+Macos = "󰀵"
+Manjaro = ""
+Linux = "󰌽"
+Gentoo = "󰣨"
+Fedora = "󰣛"
+Alpine = ""
+Amazon = ""
+Android = ""
+AOSC = ""
+Arch = "󰣇"
+CachyOS = "󰣇  "
+Artix = "󰣇"
+EndeavourOS = ""
+CentOS = ""
+Debian = "󰣚"
+Redhat = "󱄛"
+RedHatEnterprise = "󱄛"
+Pop = ""
+
+[nodejs]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[c]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[cpp]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[rust]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[golang]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[php]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[java]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[kotlin]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[haskell]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[docker_context]
+symbol = " "
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[conda]
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[pixi]
+format = "[](fg:color8 bg:color4)[${symbol}](bg:color8 fg:color5)[](fg:color8 bg:color4)[ ${version}](bg:color4 fg:color8)[](fg:color4) "
+
+[line_break]
+disabled = false

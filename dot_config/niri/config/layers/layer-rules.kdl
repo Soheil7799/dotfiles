@@ -1,0 +1,20 @@
+layer-rule {
+	// noctalia shell components
+    match namespace="^quickshell$"
+    match namespace="^quickshell-overview$"
+
+    // stationary Wallpaper
+    match namespace="^noctalia-wallpaper-DP-1$"
+    match namespace="^noctalia-wallpaper-eDP-1$"
+	match namespace="^noctalia-wallpaper-HDMI-1$"
+
+    place-within-backdrop true
+}
+
+overview {
+    workspace-shadow {
+        off
+    }
+    zoom 0.65
+
+}

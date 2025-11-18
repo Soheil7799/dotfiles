@@ -1,0 +1,38 @@
+
+layout {
+	gaps 5
+    background-color "transparent"
+    center-focused-column "on-overflow"
+    default-column-width { proportion 0.5; }
+    preset-column-widths {
+            proportion 0.33333
+            proportion 0.5
+            proportion 0.66667
+            proportion 1.00
+
+        }
+    focus-ring {
+    	width 2.5
+        active-color   "#a2c9fd"
+        inactive-color "#111418"
+        urgent-color   "#ffb4ab"
+    }
+
+    shadow {
+   		softness 30
+       	spread 5
+        offset x=0 y=5
+        color "#000000"
+    }
+
+    tab-indicator {
+        active-color   "#a2c9fd"
+        inactive-color "#111418"
+        urgent-color   "#ffb4ab"
+    }
+
+    insert-hint {
+        color "#a2c9fd"
+    }
+    always-center-single-column
+}

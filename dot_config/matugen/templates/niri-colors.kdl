@@ -1,0 +1,38 @@
+
+layout {
+	gaps 5
+    background-color "transparent"
+    center-focused-column "on-overflow"
+    default-column-width { proportion 0.5; }
+    preset-column-widths {
+            proportion 0.33333
+            proportion 0.5
+            proportion 0.66667
+            proportion 1.00
+
+        }
+    focus-ring {
+    	width 2.5
+        active-color   "{{colors.primary.default.hex}}"
+        inactive-color "{{colors.surface_dim.default.hex}}"
+        urgent-color   "{{colors.error.default.hex}}"
+    }
+
+    shadow {
+   		softness 30
+       	spread 5
+        offset x=0 y=5
+        color "{{colors.shadow.default.hex}}"
+    }
+
+    tab-indicator {
+        active-color   "{{colors.primary.default.hex}}"
+        inactive-color "{{colors.surface_dim.default.hex}}"
+        urgent-color   "{{colors.error.default.hex}}"
+    }
+
+    insert-hint {
+        color "{{colors.primary.default.hex}}"
+    }
+    always-center-single-column
+}

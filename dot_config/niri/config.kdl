@@ -1,0 +1,46 @@
+// === core configs ===
+
+// input config
+include "config/input/input.kdl"
+
+// monitors config
+include "config/output/output.kdl"
+
+// workspaces config
+include "config/output/workspaces.kdl"
+
+// layers config
+include "config/layers/layer-rules.kdl"
+
+// startup applications config
+include "config/startup-applications/startup.kdl"
+
+// environment variables
+include "config/environments/environments.kdl"
+
+// ===look and feel configs===
+	// animations
+include "config/look-and-feel/animations.kdl"
+	// color shceme
+include "config/look-and-feel/colors.kdl"
+	// window rules
+include "config/look-and-feel/windows.kdl"
+// === end of look and feel configs===
+
+// application specific window rules
+include "config/applications/windowrules.kdl"
+
+// key bindings
+include "config/keybinds/binds.kdl"
+
+// misc
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+debug {
+    honor-xdg-activation-with-invalid-serial
+}

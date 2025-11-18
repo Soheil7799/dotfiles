@@ -1,0 +1,22 @@
+output "eDP-1" {
+    // mode "1920x1080@120.035"
+    position x=0 y=0
+    focus-at-startup
+}
+
+output "Microstep MSI G2712F CD6T084401192" {
+    mode "1920x1080@119.879"
+    // mode "1920x1080@180.003"
+    position x=1920 y=0
+
+}
+
+output "Acer Technologies CB242Y E 54210534C3W01" {
+    mode "1920x1080@100.000"
+    position x=-1920 y=0
+}
+
+output "Samsung Electric Company SAMSUNG Unknown" {
+    mode "1920x1080@59.939"
+    scale 1.0
+}

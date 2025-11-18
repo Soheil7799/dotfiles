@@ -1,0 +1,19 @@
+# Top-level configuration
+select = [
+  "E",   # pycodestyle errors
+  "F",   # pyflakes
+  "I",   # isort
+  "UP",  # pyupgrade
+  "N",   # pep8-naming
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "SIM", # flake8-simplify
+]
+line-length = 120
+fix = true
+
+# Optional formatting section
+[format]
+indent-style = "tab"
+quote-style = "double"
+line-ending = "auto"

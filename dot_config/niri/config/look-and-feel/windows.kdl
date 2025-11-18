@@ -1,0 +1,43 @@
+
+prefer-no-csd
+
+window-rule {
+    match is-active=false
+    draw-border-with-background false
+    opacity 0.85
+}
+window-rule {
+    match is-active=true
+    draw-border-with-background false
+    opacity 0.95
+}
+
+window-rule{
+    geometry-corner-radius 8
+    clip-to-geometry true
+    // default-column-width { proportion 0.5; }
+}
+
+// screen sharing / casting windows
+
+window-rule {
+    match is-window-cast-target=true
+
+    focus-ring {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+
+    border {
+        inactive-color "#7d0d2d"
+    }
+
+    shadow {
+        color "#7d0d2d70"
+    }
+
+    tab-indicator {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+}

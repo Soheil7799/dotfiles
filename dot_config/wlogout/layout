@@ -1,0 +1,36 @@
+{
+    "label": "lock",
+    "action": "qs -c noctalia-shell ipc call lockScreen lock",
+    "text": "Lock",
+    "keybind": "l"
+}
+{
+    "label": "logout",
+    "action": "quit skip-confirmation=true",
+    "text": "Log Out",
+    "keybind": "e"
+}
+{
+    "label": "suspend",
+    "action": "qs -c noctalia-shell ipc call sessionMenu lockAndSuspend",
+    "text": "Suspend",
+    "keybind": "u"
+}
+{
+    "label": "reboot",
+    "action": "reboot",
+    "text": "Restart",
+    "keybind": "r"
+}
+{
+    "label": "shutdown",
+    "action": "poweroff",
+    "text": "Power Off",
+    "keybind": "s"
+}
+{
+    "label": "hibernate",
+    "action": "qs -c noctalia-shell ipc call sessionMenu lockAndSuspend",
+    "text": "Hibernate",
+    "keybind": "u"
+}

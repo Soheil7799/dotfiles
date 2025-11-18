@@ -1,0 +1,20 @@
+# Television Colors
+# Generated with Matugen
+
+background = '#111418'
+border_fg = '#8d9199'
+text_fg = '#e1e2e8'
+dimmed_text_fg = '#c3c6cf'
+input_text_fg = '#bbc7db'
+result_count_fg = '#bbc7db'
+result_name_fg = '#e1e2e8'
+result_line_number_fg = '#bbc7db'
+result_value_fg = '#bbc7db'
+selection_bg = '#a2c9fd'
+selection_fg = '#00325a'
+match_fg = '#38608f'
+preview_title_fg = '#d8bde4'
+channel_mode_fg = '#d8bde4'
+remote_control_mode_fg = '#bbc7db'
+remote_control_mode_bg = '#111418'
+send_to_channel_mode_fg = '#d8bde4'
